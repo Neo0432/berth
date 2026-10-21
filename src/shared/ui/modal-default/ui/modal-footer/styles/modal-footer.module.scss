@@ -1,0 +1,15 @@
+.modal-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  width: 100%;
+
+  // min-height: 84px;
+  padding: 12px 24px 0;
+
+  @include media-query-min('tablet') {
+    flex-direction: row;
+    justify-content: end;
+  }
+}

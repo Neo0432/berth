@@ -3,33 +3,27 @@
 import { type ReactNode, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 
+type PortalId = 'root-portal' | 'popper-portal' | 'mobile-portal';
+
 export interface PortalProps {
   children: ReactNode;
-  /** Container id. If it is missing from the DOM it will be created. */
-  containerId?: string;
+  containerId?: PortalId;
 }
 
-/** The container never changes — there is nothing to subscribe to. */
 const noop = () => undefined;
 const emptySubscribe = () => noop;
 
 const getContainer = (containerId: string) => {
-  const existing = document.getElementById(containerId);
+  const portalContainer = document.getElementById(containerId);
 
-  if (existing) {
-    return existing;
+  if (!portalContainer) {
+    throw new Error('ERROR! Please add portal container with proper id attribute.');
   }
 
-  const created = document.createElement('div');
-
-  created.id = containerId;
-  document.body.append(created);
-
-  return created;
+  return portalContainer;
 };
 
-export const Portal = ({ children, containerId = 'portal-root' }: PortalProps) => {
-  // Skip the portal on the server and on the first (hydration) render.
+export const Portal = ({ children, containerId = 'root-portal' }: PortalProps) => {
   const isClient = useSyncExternalStore(
     emptySubscribe,
     () => true,

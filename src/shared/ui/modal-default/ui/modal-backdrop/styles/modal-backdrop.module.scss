@@ -1,0 +1,18 @@
+.modal-backdrop {
+  max-width: none;
+  margin-bottom: 0;
+  padding: 0;
+  border: none;
+
+  background-color: transparent;
+  outline: none;
+
+  @include media-query-min('mobile-l') {
+    max-width: revert;
+    margin-bottom: revert;
+  }
+
+  &::backdrop {
+    background-color: var(--overlay-main);
+  }
+}

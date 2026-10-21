@@ -38,6 +38,9 @@ const LocaleLayout = async ({ children, params }: LocaleLayoutProps) => {
         <NextIntlClientProvider>
           <AppProviders>{children}</AppProviders>
         </NextIntlClientProvider>
+
+        <div id="root-portal" />
+        <div id="popper-portal" />
       </body>
     </html>
   );

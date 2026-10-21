@@ -1,0 +1,10 @@
+.root {
+  --_header-height: 72px;
+
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+
+  min-height: 100vh;
+  padding-top: var(--_header-height);
+}

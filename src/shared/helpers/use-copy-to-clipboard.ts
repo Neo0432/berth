@@ -1,6 +1,7 @@
-import { appToast } from '@shared/services/toaster';
-import { Maybe } from '@shared/types/common';
 import { useState } from 'react';
+
+import { appToast } from '@shared/services/toaster';
+import type { Maybe } from '@shared/types/common';
 
 type CopiedValue = string | number;
 type StateValue = Maybe<CopiedValue>;

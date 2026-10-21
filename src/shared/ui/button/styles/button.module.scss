@@ -8,7 +8,7 @@
 
   height: fit-content;
   border: 1px solid transparent;
-  border-radius: var(--radius-xl);
+  border-radius: 24px;
 
   text-align: center;
   white-space: nowrap;
@@ -126,6 +126,25 @@
   }
 }
 
+.button--destructive {
+  color: var(--color-grayscale-0);
+  background-color: var(--color-system-error-100);
+
+  &:not(:disabled, [aria-disabled='true']):hover {
+    background-color: var(--color-system-error-50);
+  }
+
+  &:not(:disabled, [aria-disabled='true']):active {
+    background-color: var(--color-system-error-100);
+  }
+
+  &:disabled,
+  &[aria-disabled='true'] {
+    color: var(--color-grayscale-30);
+    background-color: var(--color-grayscale-20);
+  }
+}
+
 .button--text {
   color: var(--color-grayscale-100);
   background-color: transparent;
@@ -161,6 +180,8 @@
 }
 
 .button__content {
+  @include unselectable-text;
+
   display: inline-flex;
   gap: 8px;
   align-items: center;

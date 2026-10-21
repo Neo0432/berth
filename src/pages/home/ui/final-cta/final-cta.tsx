@@ -1,9 +1,9 @@
+import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 
 import { SvgArrowRight } from '@shared/assets/icons/components/common';
 import { SvgReviewerBackend } from '@shared/assets/icons/components/complex';
 import { ROUTES } from '@shared/config';
-import { Link } from '@shared/i18n';
 import { Button } from '@shared/ui/button';
 import { GradientPanel } from '@shared/ui/gradient-panel';
 

@@ -92,3 +92,9 @@
 
   clip-path: inset(100%);
 }
+
+@mixin unselectable-text {
+  user-select: none;
+
+  -webkit-touch-callout: none;
+}

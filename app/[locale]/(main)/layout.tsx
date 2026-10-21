@@ -1,3 +1,3 @@
-import { LayoutBase } from '@widgets/layouts/layout-base/layout-base';
+import { LayoutBase } from '@app/layouts/layout-base';
 
 export default LayoutBase;

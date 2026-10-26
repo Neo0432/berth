@@ -38,6 +38,10 @@
 
   --overlay-main: rgb(43 43 43 / 55%);
 
+  // The same overlay already laid over the page background, as an opaque colour.
+  // Keep it in sync with --overlay-main (grayscale-100 at 55%).
+  --overlay-main-on-page: color-mix(in srgb, var(--color-grayscale-100) 55%, var(--color-grayscale-10));
+
   // z-indexes
   --index-hidden: -1;
   --index-auto: 0;

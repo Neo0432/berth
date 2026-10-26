@@ -1,9 +1,8 @@
 'use client';
 
-import { useQuery } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 
-import { showcaseQueries } from '@entities/showcase';
+import { type ShowcaseListParams, useGetShowcasesQuery } from '@entities/showcase';
 
 import { SvgChevronRight } from '@shared/assets/icons/components/common';
 import { ROUTES } from '@shared/config';
@@ -15,13 +14,13 @@ import { ShowcaseCard } from '@shared/ui/showcase-card';
 
 import { getClasses } from './styles/get-classes';
 
-const LATEST_SHOWCASES = showcaseQueries.list({ page: 1, pageSize: 3 });
+const LATEST_SHOWCASES: ShowcaseListParams = { page: 1, pageSize: 3 };
 
 export const Showcases = () => {
   const t = useTranslations('home-landing');
   const { cnShowcases, cnHeader, cnIntro, cnSubtitle, cnViewAll, cnList } = getClasses();
 
-  const { data } = useQuery(LATEST_SHOWCASES);
+  const { data } = useGetShowcasesQuery(LATEST_SHOWCASES);
 
   return (
     <section className={cnShowcases}>

@@ -4,8 +4,8 @@
     {
       "name": "berth-dev",
       "runtimeExecutable": "yarn",
-      "runtimeArgs": ["next", "dev", "--port", "3000"],
-      "port": 3000
+      "runtimeArgs": ["next", "dev", "--port", "4000"],
+      "port": 4000
     },
     {
       "name": "berth-storybook",

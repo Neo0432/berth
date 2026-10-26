@@ -1,9 +1,12 @@
 .modal-root {
+  --auth-modal-padding: 24px;
+
   display: flex;
   flex-direction: column;
 
-  max-width: none;
-  padding: 24px 0;
+  width: 100%;
+  max-width: 100%;
+  padding: var(--auth-modal-padding) 0;
   border-radius: 24px 24px 0 0;
 
   background-color: var(--color-grayscale-0);
@@ -11,19 +14,17 @@
 
   @include media-query-min('mobile-l') {
     border-radius: 24px;
-  }
 
-  @include media-query-min('tablet') {
     &--s {
-      max-width: 400px;
+      width: 400px;
     }
 
     &--m {
-      max-width: 480px;
+      width: 480px;
     }
 
     &--l {
-      max-width: 936px;
+      width: 936px;
     }
   }
 }
@@ -31,6 +32,7 @@
 .modal-root__header {
   display: flex;
   flex-direction: column;
+  padding: 0 var(--auth-modal-padding);
 }
 
 .modal-root__title-container {
@@ -39,7 +41,7 @@
   column-gap: 8px;
   align-items: start;
 
-  padding: 0 24px 8px;
+  padding: 0 0 4px;
 }
 
 .modal-root__title {
@@ -49,8 +51,8 @@
 }
 
 .modal-root__description {
-  @include body-16-24-regular-normal;
+  @include body-14-20-regular-normal;
 
-  padding: 8px 24px 0;
+  padding: 0;
   color: var(--color-grayscale-50);
 }

@@ -1,5 +1,6 @@
 import type { FC, ReactNode } from 'react';
 
+import { AuthWidget } from '@widgets/auth';
 import { Footer, Header } from '@widgets/layouts';
 
 import { getClasses } from './styles/get-classes';
@@ -13,6 +14,7 @@ export const LayoutBase: FC<LayoutBaseProps> = ({ children }) => {
   return (
     <>
       <Header />
+      <AuthWidget />
       <main className={cnRoot}>{children}</main>
       <Footer />
     </>

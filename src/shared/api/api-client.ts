@@ -86,6 +86,7 @@ const request = async <Result>(method: string, path: string, options: RequestOpt
 };
 
 export const apiClient = {
+  request,
   get: <Result>(path: string, options?: RequestOptions) => request<Result>('GET', path, options),
   post: <Result>(path: string, options?: RequestOptions) => request<Result>('POST', path, options),
   patch: <Result>(path: string, options?: RequestOptions) => request<Result>('PATCH', path, options),

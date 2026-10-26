@@ -166,6 +166,29 @@
   }
 }
 
+.button--link {
+  height: fit-content;
+  min-block-size: 24px;
+  padding: 2px;
+
+  color: var(--color-grayscale-100);
+
+  background-color: transparent;
+
+  &:not(:disabled, [aria-disabled='true']):hover {
+    color: var(--color-primary-70);
+  }
+
+  &:not(:disabled, [aria-disabled='true']):active {
+    color: var(--color-primary-50);
+  }
+
+  &:disabled,
+  &[aria-disabled='true'] {
+    color: var(--color-grayscale-30);
+  }
+}
+
 /* ─────────── Loading ─────────── */
 
 .button--loading .button__content {

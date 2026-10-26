@@ -1,0 +1,13 @@
+// Mirrors the checkbox geometry, so the list doesn't jump when the data arrives.
+.checkbox-skeleton {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 20px;
+}
+
+// Nested to outweigh the Skeleton's own radius, whatever order the modules load in.
+.checkbox-skeleton .checkbox-skeleton__box {
+  flex-shrink: 0;
+  border-radius: 6px;
+}

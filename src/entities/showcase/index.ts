@@ -1,1 +1,1 @@
-export { type ShowcaseListParams, showcaseQueries } from './api/showcase-queries';
+export { showcaseApi, type ShowcaseListParams, useGetShowcasesQuery } from './api/showcase-api';

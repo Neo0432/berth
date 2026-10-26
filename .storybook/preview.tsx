@@ -2,6 +2,7 @@ import type { Preview } from '@storybook/nextjs-vite';
 import { NextIntlClientProvider } from 'next-intl';
 
 import { montserrat } from '../src/app/fonts';
+import { StoreProvider } from '../src/app/store';
 import common from '../src/shared/i18n/locales/en/common.json';
 import validation from '../src/shared/i18n/locales/en/validation.json';
 import { routing } from '../src/shared/i18n/routing';
@@ -21,7 +22,9 @@ const preview: Preview = {
   decorators: [
     (Story) => (
       <NextIntlClientProvider locale={routing.defaultLocale} messages={{ common, validation }}>
-        <Story />
+        <StoreProvider>
+          <Story />
+        </StoreProvider>
       </NextIntlClientProvider>
     ),
   ],

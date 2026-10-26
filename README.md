@@ -11,7 +11,8 @@
 [![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)](https://nextjs.org)
 [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
-[![TanStack Query](https://img.shields.io/badge/TanStack_Query-5-FF4154?logo=reactquery&logoColor=white)](https://tanstack.com/query)
+[![Redux Toolkit](https://img.shields.io/badge/Redux_Toolkit-2-764ABC?logo=redux&logoColor=white)](https://redux-toolkit.js.org)
+[![RTK Query](https://img.shields.io/badge/RTK_Query-2-764ABC?logo=redux&logoColor=white)](https://redux-toolkit.js.org/rtk-query/overview)
 [![next-intl](https://img.shields.io/badge/next--intl-4-1F2937)](https://next-intl.dev)
 [![React Hook Form](https://img.shields.io/badge/React_Hook_Form-7-EC5990?logo=reacthookform&logoColor=white)](https://react-hook-form.com)
 [![Zod](https://img.shields.io/badge/Zod-4-3E67B1?logo=zod&logoColor=white)](https://zod.dev)
@@ -76,18 +77,18 @@ This repository is the web client. It talks to a REST API configured through
 
 ## Tech stack
 
-| Layer            | Choice                         | Rationale                                                                  |
-| ---------------- | ------------------------------ | -------------------------------------------------------------------------- |
-| Framework        | Next.js 16 (App Router)        | Server rendering for public pages, file-based routing                      |
-| UI               | React 19                       | `ref` is a plain prop — no `forwardRef` ceremony                           |
-| Server state     | TanStack Query                 | Nearly all state here is server state; a global store would be dead weight |
-| Client state     | `useState` + URL search params | Feed filters belong in the address bar, not in a store                     |
-| Forms            | react-hook-form + zod          | Uncontrolled inputs, one schema for both validation and types              |
-| Styling          | SCSS modules + CSS variables   | Tokens live in `:root`; retheming does not touch components                |
-| Selects          | react-select                   | Accessible combobox behaviour, styled to the design system                 |
-| i18n             | next-intl                      | Works in server components; strings live in dictionaries from day one      |
-| Testing          | Jest + Testing Library + MSW   | Test behaviour, not implementation; mock the network, not your modules     |
-| Component review | Storybook                      | Shared components can be inspected in isolation                            |
+| Layer            | Choice                            | Rationale                                                                                        |
+| ---------------- | --------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Framework        | Next.js 16 (App Router)           | Server rendering for public pages, file-based routing                                            |
+| UI               | React 19                          | `ref` is a plain prop — no `forwardRef` ceremony                                                 |
+| Server state     | RTK Query                         | Caching, deduplication and refetching; each FSD slice injects its own endpoints                  |
+| Client state     | Redux Toolkit + URL search params | Cross-cutting UI state (modal panels) lives in the store; feed filters belong in the address bar |
+| Forms            | react-hook-form + zod             | Uncontrolled inputs, one schema for both validation and types                                    |
+| Styling          | SCSS modules + CSS variables      | Tokens live in `:root`; retheming does not touch components                                      |
+| Selects          | react-select                      | Accessible combobox behaviour, styled to the design system                                       |
+| i18n             | next-intl                         | Works in server components; strings live in dictionaries from day one                            |
+| Testing          | Jest + Testing Library + MSW      | Test behaviour, not implementation; mock the network, not your modules                           |
+| Component review | Storybook                         | Shared components can be inspected in isolation                                                  |
 
 ---
 
@@ -175,17 +176,17 @@ app/             Next.js routes — thin files that render FSD pages
 pages/           intentionally empty, see pages/README.md
 proxy.ts         locale detection and redirects (next-intl)
 src/
-├── app/         providers, fonts, global styles
+├── app/         providers, Redux store, fonts, global styles
 ├── pages/       page compositions; pages never know about each other
 ├── widgets/     self-contained page blocks (layout, header, footer)
 ├── features/    user actions (switch the locale, apply to a slot, close a cycle)
 ├── entities/    business entities and their data (project, slot, application, user)
 └── shared/      reusable code with no domain knowledge
-    ├── api/     HTTP client, ApiError, QueryClient factory
+    ├── api/     HTTP client, ApiError, RTK Query base API
     ├── assets/  styles (tokens, mixins, breakpoints) and icons
     ├── config/  environment variables, ROUTES
     ├── i18n/    routing, navigation and dictionaries
-    ├── lib/     hooks, predicates, dates, logger
+    ├── lib/     hooks, predicates, dates, logger, Redux hooks, modal panels
     ├── test/    MSW, setup, renderWithProviders
     ├── types/   shared types
     └── ui/      base components (Button, Select, FieldControl, Spinner, …)
@@ -207,11 +208,28 @@ Inside a slice, the canonical FSD segments apply:
 
 ```
 entities/project/
-├── api/         requests and query keys
-├── model/       types, schemas, pure logic
+├── api/         RTK Query endpoints (baseApi.injectEndpoints)
+├── model/       types, schemas, Redux slices, pure logic
 ├── ui/          presentational components
 └── index.ts     public API — only what the outside actually needs
 ```
+
+### State
+
+- **One Redux store**, created per request in `src/app/store` (`makeStore` + `StoreProvider`).
+  `RootState` and `AppDispatch` are declared globally, so `shared/lib/redux` can export
+  typed `useAppSelector` / `useAppDispatch` without lower layers importing `app`.
+- **Server data goes through RTK Query.** `shared/api/base-api` holds a single `createApi`
+  with no endpoints; every slice adds its own in its `api/` segment with
+  `baseApi.injectEndpoints` and exports the generated hooks from `index.ts`.
+- **Client state lives in slices, ducks-style:** the slice, its actions and selectors sit
+  in one file in the `model/` segment, and the slice is registered in `make-store.ts`.
+- **Modal panels** (`shared/lib/modal-panel`) open and close any modal from anywhere by id:
+  `createPanelId`, `createModalPanel` and `useModalPanel` → `{ isOpen, open, close, toggle }`.
+
+`@shared/api/base-api`, `@shared/lib/redux` and `@shared/lib/modal-panel` are imported by
+path, not through the `@shared/api` / `@shared/lib` barrels: React-Redux cannot load in
+server components, and those barrels are used by them.
 
 ### Component structure
 

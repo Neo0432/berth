@@ -49,7 +49,16 @@ const entryPointPolicy = {
 };
 
 export default defineConfig([
-  globalIgnores(['.next', 'coverage', 'storybook-static', 'node_modules', 'next-env.d.ts', 'public/mockServiceWorker.js']),
+  globalIgnores([
+    '.next',
+    'coverage',
+    'storybook-static',
+    'node_modules',
+    'next-env.d.ts',
+    'public/mockServiceWorker.js',
+    // Output of `yarn openapi:generate`
+    'src/shared/api/berth-api/types/generated',
+  ]),
 
   // ───────────────────────── Base for every TS/TSX file ─────────────────────────
   {
@@ -106,7 +115,6 @@ export default defineConfig([
       '@typescript-eslint/no-non-null-assertion': 'error',
       '@typescript-eslint/switch-exhaustiveness-check': 'error',
       '@typescript-eslint/no-unnecessary-condition': 'warn',
-      '@typescript-eslint/consistent-type-definitions': ['error', 'interface'],
 
       // --- Async: where 80% of real bugs live ---
       '@typescript-eslint/no-floating-promises': 'error',
@@ -122,7 +130,6 @@ export default defineConfig([
       'react-hooks/exhaustive-deps': 'error',
 
       // --- General hygiene ---
-      'no-console': ['warn', { allow: ['warn', 'error'] }],
       eqeqeq: ['error', 'always', { null: 'ignore' }],
       'prefer-const': 'error',
       'no-param-reassign': 'error',
@@ -157,7 +164,10 @@ export default defineConfig([
       },
     },
     rules: {
-      'boundaries/dependencies': ['error', { default: 'disallow', policies: [...layerPolicies, routesPolicy, entryPointPolicy] }],
+      'boundaries/dependencies': [
+        'error',
+        { default: 'disallow', policies: [...layerPolicies, routesPolicy, entryPointPolicy] },
+      ],
     },
   },
 

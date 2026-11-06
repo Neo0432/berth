@@ -1,35 +1,43 @@
-import { useCallback, useRef, useState } from 'react';
+import { useState } from 'react';
 
-type CopyStatus = 'idle' | 'copied' | 'error';
+import { appToast } from '@shared/services/toaster';
+import type { Maybe } from '@shared/types/common';
 
-/**
- * The hook knows nothing about toasts or message copy — it returns a status and
- * lets the caller decide how to tell the user. That way a single hook survives
- * any change of design system.
- */
-export const useCopyToClipboard = (resetDelayMs = 2000) => {
-  const [status, setStatus] = useState<CopyStatus>('idle');
-  const timeoutRef = useRef<ReturnType<typeof setTimeout>>(undefined);
+type CopiedValue = string | number;
+type StateValue = Maybe<CopiedValue>;
+type OnCopyFn = (value: CopiedValue, toastText?: string) => Promise<boolean>;
 
-  const copy = useCallback(
-    async (value: string) => {
-      clearTimeout(timeoutRef.current);
+export const useCopyToClipboard = (): [StateValue, OnCopyFn] => {
+  const [copiedText, setCopiedText] = useState<StateValue>(null);
 
-      try {
-        await navigator.clipboard.writeText(value);
-        setStatus('copied');
+  const onCopy: OnCopyFn = async (value, toastText = 'Copied!') => {
+    if (!navigator.clipboard) {
+      console.warn('Clipboard not supported :(');
 
-        return true;
-      } catch {
-        setStatus('error');
+      return false;
+    }
 
-        return false;
-      } finally {
-        timeoutRef.current = setTimeout(() => setStatus('idle'), resetDelayMs);
-      }
-    },
-    [resetDelayMs],
-  );
+    try {
+      await navigator.clipboard.writeText(`${value}`);
+      setCopiedText(`${value}`);
 
-  return { status, copy };
+      appToast({
+        status: 'success',
+        description: toastText,
+      });
+
+      return true;
+    } catch (error) {
+      setCopiedText(null);
+
+      appToast({
+        status: 'error',
+        description: 'Copying failed!',
+      });
+
+      return false;
+    }
+  };
+
+  return [copiedText, onCopy];
 };

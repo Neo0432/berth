@@ -2,8 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 
-import { type ShowcaseListParams, useGetShowcasesQuery } from '@entities/showcase';
-
+import { berthApi, type GetShowcasesRequestDto } from '@shared/api/berth-api';
 import { SvgChevronRight } from '@shared/assets/icons/components/common';
 import { ROUTES } from '@shared/config';
 import { Link } from '@shared/i18n';
@@ -14,13 +13,13 @@ import { ShowcaseCard } from '@shared/ui/showcase-card';
 
 import { getClasses } from './styles/get-classes';
 
-const LATEST_SHOWCASES: ShowcaseListParams = { page: 1, pageSize: 3 };
+const LATEST_SHOWCASES: GetShowcasesRequestDto = { page: 1, pageSize: 3 };
 
 export const Showcases = () => {
   const t = useTranslations('home-landing');
   const { cnShowcases, cnHeader, cnIntro, cnSubtitle, cnViewAll, cnList } = getClasses();
 
-  const { data } = useGetShowcasesQuery(LATEST_SHOWCASES);
+  const { data } = berthApi.showcase.useGetShowcasesQuery(LATEST_SHOWCASES);
 
   return (
     <section className={cnShowcases}>

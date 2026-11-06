@@ -1,7 +1,6 @@
 import { type BaseQueryFn, retry } from '@reduxjs/toolkit/query';
 
-import { apiClient, type QueryParams } from './api-client';
-import { type ApiErrorData, isRetryableStatus, toApiErrorData } from './api-error';
+import { apiClient, type ApiErrorData, isRetryableStatus, type QueryParams, toApiErrorData } from '@shared/api';
 
 const RETRY_LIMIT = 2;
 

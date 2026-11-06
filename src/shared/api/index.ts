@@ -1,6 +1,5 @@
-// Safe to import from server components. The RTK Query `baseApi` pulls in React
-// hooks, so client code imports it from '@shared/api/base-api' directly.
+// Safe to import from server components. RTK Query pulls in React-Redux, so client
+// code imports requests and hooks from '@shared/api/berth-api' directly.
 export { apiClient, type QueryParams, type RequestOptions } from './api-client';
 export { ApiError, type ApiErrorData, isApiError, isRetryableStatus, toApiErrorData } from './api-error';
-export type { ApiRequestArgs } from './base-query';
-export type { ShowcaseDto } from './types/showcase';
+export type { ShowcaseDto } from './berth-api/api/showcase/lib/types';

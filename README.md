@@ -164,6 +164,7 @@ Sessions are stored in an HttpOnly cookie, so the API client sends
 | `yarn svg:transform`         | Regenerate all icon components                      |
 | `yarn svg:transform-common`  | Regenerate icon components from `icons/svg/common`  |
 | `yarn svg:transform-complex` | Regenerate icon components from `icons/svg/complex` |
+| `yarn openapi`               | Download the backend spec and regenerate API types  |
 
 ---
 
@@ -182,7 +183,7 @@ src/
 ├── features/    user actions (switch the locale, apply to a slot, close a cycle)
 ├── entities/    business entities and their data (project, slot, application, user)
 └── shared/      reusable code with no domain knowledge
-    ├── api/     HTTP client, ApiError, RTK Query base API
+    ├── api/     HTTP client, ApiError, every backend request (berth-api)
     ├── assets/  styles (tokens, mixins, breakpoints) and icons
     ├── config/  environment variables, ROUTES
     ├── i18n/    routing, navigation and dictionaries
@@ -208,7 +209,6 @@ Inside a slice, the canonical FSD segments apply:
 
 ```
 entities/project/
-├── api/         RTK Query endpoints (baseApi.injectEndpoints)
 ├── model/       types, schemas, Redux slices, pure logic
 ├── ui/          presentational components
 └── index.ts     public API — only what the outside actually needs
@@ -219,17 +219,45 @@ entities/project/
 - **One Redux store**, created per request in `src/app/store` (`makeStore` + `StoreProvider`).
   `RootState` and `AppDispatch` are declared globally, so `shared/lib/redux` can export
   typed `useAppSelector` / `useAppDispatch` without lower layers importing `app`.
-- **Server data goes through RTK Query.** `shared/api/base-api` holds a single `createApi`
-  with no endpoints; every slice adds its own in its `api/` segment with
-  `baseApi.injectEndpoints` and exports the generated hooks from `index.ts`.
+- **Server data goes through RTK Query**, and every request lives in `shared/api/berth-api`
+  (see [Requests](#requests)). Slices call the hooks through one object:
+  `berthApi.showcase.useGetShowcasesQuery(…)`.
 - **Client state lives in slices, ducks-style:** the slice, its actions and selectors sit
   in one file in the `model/` segment, and the slice is registered in `make-store.ts`.
 - **Modal panels** (`shared/lib/modal-panel`) open and close any modal from anywhere by id:
   `createPanelId`, `createModalPanel` and `useModalPanel` → `{ isOpen, open, close, toggle }`.
 
-`@shared/api/base-api`, `@shared/lib/redux` and `@shared/lib/modal-panel` are imported by
+`@shared/api/berth-api`, `@shared/lib/redux` and `@shared/lib/modal-panel` are imported by
 path, not through the `@shared/api` / `@shared/lib` barrels: React-Redux cannot load in
 server components, and those barrels are used by them.
+
+### Requests
+
+```
+shared/api/berth-api/
+├── config/                  createApi (berthApiCore), base query, cache tags, builder type
+├── types/
+│   ├── openapi.json         backend spec, `yarn openapi:download`
+│   └── generated/           DTOs, `yarn openapi:generate` — never edited by hand
+└── api/
+    ├── api-endpoints.ts     every backend path
+    ├── api-combiner.ts      berthApi = { showcase, … }
+    └── showcase/            one folder per request family
+        └── endpoints/
+            ├── injector.ts  berthApiCore.injectEndpoints for the family
+            └── get-showcases/
+                ├── get-showcases.ts   one request
+                └── lib/types.ts       request and response types, aliased from generated
+```
+
+Request and response types come from the backend's OpenAPI spec, not from hand-written
+interfaces. With the backend running, `yarn openapi` downloads the spec and regenerates
+`types/generated` (needs Java). Both are git-ignored, so run it after cloning and after
+every backend API change: until then `yarn typecheck` and the pre-commit hook fail.
+
+To add a request: add its path to `api-endpoints.ts`, create
+`<family>/endpoints/<request>/`, register it in the family's `injector.ts`, and, for a new
+family, add the injector to `api-combiner.ts` and its tags to `config/cache-tags.ts`.
 
 ### Component structure
 

@@ -5,7 +5,7 @@ import { NextIntlClientProvider } from 'next-intl';
 import type { ReactElement, ReactNode } from 'react';
 import { Provider } from 'react-redux';
 
-import { baseApi } from '@shared/api/base-api';
+import { berthApiCore } from '@shared/api/berth-api';
 import { routing } from '@shared/i18n';
 import common from '@shared/i18n/locales/en/common.json';
 import validation from '@shared/i18n/locales/en/validation.json';
@@ -19,8 +19,8 @@ const messages = { common, validation };
  */
 const createTestStore = () =>
   configureStore({
-    reducer: combineSlices(baseApi, modalPanelSlice),
-    middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(baseApi.middleware),
+    reducer: combineSlices(berthApiCore, modalPanelSlice),
+    middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(berthApiCore.middleware),
   });
 
 /**

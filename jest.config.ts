@@ -26,6 +26,7 @@ const config: Config = {
     '!src/**/*.d.ts',
     '!src/shared/test/**',
     '!src/shared/assets/icons/components/**',
+    '!src/shared/api/berth-api/types/generated/**',
   ],
 };
 

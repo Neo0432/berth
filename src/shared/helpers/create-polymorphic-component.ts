@@ -16,7 +16,9 @@ type ElementType = keyof JSX.IntrinsicElements | JSXElementConstructor<any>;
 
 type PropsOf<C extends ElementType> = JSX.LibraryManagedAttributes<C, ComponentPropsWithoutRef<C>>;
 
-type ComponentProp<C> = { component?: C };
+interface ComponentProp<C> {
+  component?: C;
+}
 
 type InheritedProps<C extends ElementType, Props = object> = ExtendedProps<PropsOf<C>, Props>;
 

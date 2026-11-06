@@ -1,9 +1,9 @@
 import { combineSlices, configureStore } from '@reduxjs/toolkit';
 
-import { baseApi } from '@shared/api/base-api';
+import { berthApiCore } from '@shared/api/berth-api';
 import { modalPanelSlice } from '@shared/lib/modal-panel';
 
-const rootReducer = combineSlices(baseApi, modalPanelSlice);
+const rootReducer = combineSlices(berthApiCore, modalPanelSlice);
 
 /**
  * A factory, not a singleton: on the server module scope is shared by every
@@ -13,7 +13,7 @@ const rootReducer = combineSlices(baseApi, modalPanelSlice);
 export const makeStore = () =>
   configureStore({
     reducer: rootReducer,
-    middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(baseApi.middleware),
+    middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(berthApiCore.middleware),
   });
 
 export type AppStore = ReturnType<typeof makeStore>;

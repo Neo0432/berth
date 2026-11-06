@@ -16,6 +16,10 @@
       "login": "Log In"
     }
   },
+  "toaster": {
+    "close": "Dismiss notification",
+    "notifications": "Notifications"
+  },
   "localeSwitcher": {
     "label": "Language"
   },

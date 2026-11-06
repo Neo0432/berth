@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import { appToast } from '@shared/services/toaster';
+import { appToast } from '@shared/lib/toaster';
 import type { Maybe } from '@shared/types/common';
 
 type CopiedValue = string | number;

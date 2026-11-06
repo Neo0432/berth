@@ -259,6 +259,37 @@ To add a request: add its path to `api-endpoints.ts`, create
 `<family>/endpoints/<request>/`, register it in the family's `injector.ts`, and, for a new
 family, add the injector to `api-combiner.ts` and its tags to `config/cache-tags.ts`.
 
+### Notifications
+
+`appToast` and `dismissAppToast` live in `@shared/lib/toaster`. The single
+`ToastContainer` is mounted in `AppProviders`; `shared/ui/toaster-app` owns the UI.
+Notifications support `success`, `error` and `info`, close after five seconds,
+pause on hover or when the window loses focus, and show up to three at a time.
+
+```tsx
+import { appToast, dismissAppToast } from '@shared/lib/toaster';
+
+const id = appToast({ status: 'success', description: t('applicationSent') });
+dismissAppToast(id);
+
+appToast(
+  {
+    status: 'info',
+    description: t('draftSaved'),
+    actionSlot: ({ className, onClose }) => (
+      <button type="button" className={className} onClick={onClose}>
+        {t('view')}
+      </button>
+    ),
+  },
+  { toastId: 'draft-saved', autoClose: false },
+);
+```
+
+Provide translated text at the call site. A stable `toastId` prevents duplicates;
+`autoClose: false` keeps actionable messages visible until dismissed. The optional
+`onClose` callback fires once for any dismissal method.
+
 ### Component structure
 
 Every component follows the same shape:

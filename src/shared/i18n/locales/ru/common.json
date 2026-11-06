@@ -16,6 +16,10 @@
       "login": "Войти"
     }
   },
+  "toaster": {
+    "close": "Закрыть уведомление",
+    "notifications": "Уведомления"
+  },
   "localeSwitcher": {
     "label": "Язык"
   },

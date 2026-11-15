@@ -1,12 +1,12 @@
 'use client';
 
-import { ForgotPasswordForm, SignInForm, SignUpForm } from '@features/auth';
+import { ConfirmEmailModal, ForgotPasswordForm, SignInForm, SignUpForm } from '@features/auth';
 import { useAuthModal } from '@features/auth';
 
 import { ModalDefault } from '@shared/ui/modal-default';
 import { Switch } from '@shared/ui/switch';
 
-import { MODAL_LABLES } from './model/constants';
+import { getModalLabels } from './model/constants';
 import { getClasses } from './styles/get-classes';
 
 export const AuthWidget = () => {
@@ -14,22 +14,21 @@ export const AuthWidget = () => {
 
   const { isOpen, open, close, route } = useAuthModal();
 
+  if (route === 'email-confirm') {
+    return <ConfirmEmailModal isOpen={isOpen()} onClose={close} />;
+  }
+
+  const { title, description } = getModalLabels(route ?? 'sign-in');
+
   return (
-    <ModalDefault
-      className={cnRoot}
-      title={MODAL_LABLES[route ?? 'sign-in'].title}
-      description={MODAL_LABLES[route ?? 'sign-in'].description}
-      size="m"
-      isOpen={isOpen()}
-      onClose={close}
-    >
+    <ModalDefault className={cnRoot} title={title} description={description} size="m" isOpen={isOpen()} onClose={close}>
       <ModalDefault.Body>
         <Switch expression={route}>
           <Switch.Case isDefault caseExpression="sign-in">
             <SignInForm onSignUp={() => open('sign-up')} onForgotPassword={() => open('forgot-password')} />
           </Switch.Case>
           <Switch.Case caseExpression="sign-up">
-            <SignUpForm onSignIn={() => open('sign-in')} />
+            <SignUpForm onSignIn={() => open('sign-in')} onRegistration={() => open('email-confirm')} />
           </Switch.Case>
           <Switch.Case caseExpression="forgot-password">
             <ForgotPasswordForm onBackToSignIn={() => open('sign-in')} />

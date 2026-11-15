@@ -10,6 +10,7 @@ import { MODAL_CONFIRM_VARIANTS, type ModalConfirmVariants } from './model/types
 export type ModalConfirmProps = Omit<ModalRootProps, 'children'> & {
   variant?: ModalConfirmVariants;
   confirmLabel?: string;
+  confirmDisabled?: boolean;
   cancelLabel?: string;
   isConfirming?: boolean;
   onConfirm: () => void;
@@ -22,8 +23,9 @@ export const ModalConfirm: FC<ModalConfirmProps> = ({
   onConfirm,
   onCancel,
   confirmLabel,
+  confirmDisabled = false,
   cancelLabel,
-  isConfirming,
+  isConfirming = false,
   hasCloseButton = false,
   ...props
 }) => {
@@ -39,6 +41,7 @@ export const ModalConfirm: FC<ModalConfirmProps> = ({
           variant={variant === MODAL_CONFIRM_VARIANTS.positive ? 'primary' : 'destructive'}
           size="m"
           onClick={onConfirm}
+          disabled={isConfirming || confirmDisabled}
           isLoading={isConfirming}
         >
           {confirmLabel ?? t('confirm')}

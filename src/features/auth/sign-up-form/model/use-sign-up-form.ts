@@ -1,31 +1,41 @@
 import { useId } from 'react';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
+
+import { setRegistrationEmail } from '@entities/auth';
 
 import { berthApi } from '@shared/api/berth-api';
 import type { RegisterDto } from '@shared/api/berth-api/types/generated';
 import { logger } from '@shared/lib';
+import { useAppDispatch } from '@shared/lib/redux';
+import { appToast } from '@shared/lib/toaster';
 
 import { defaultValues, resolver, type SignUpFormFieldsType } from '../lib/form-resolver';
 
-export const useSignUpForm = () => {
+export interface SignUpFormHookProps {
+  onRegistration?: () => void;
+}
+
+export const useSignUpForm = ({ onRegistration }: SignUpFormHookProps) => {
+  const dispatch = useAppDispatch();
   const formId = useId();
   const formMethods = useForm<SignUpFormFieldsType>({
     resolver,
     defaultValues,
+    mode: 'onChange',
   });
 
   const {
     control,
     formState: { isDirty, isValid },
-    watch,
     handleSubmit,
   } = formMethods;
 
   const [register, { isLoading }] = berthApi.auth.useRegisterMutation();
 
-  const usernameValue = watch('username');
+  //TODO: add check for is username available on backend
+  const usernameValue = useWatch({ control, name: 'username' });
 
-  const onSubmit = handleSubmit((data) => {
+  const onSubmit = handleSubmit(async (data) => {
     try {
       const preparedData: RegisterDto = {
         email: data.email,
@@ -33,9 +43,11 @@ export const useSignUpForm = () => {
         username: data.username,
       };
 
-      const response = register(preparedData);
-      console.log(response);
+      await register(preparedData).unwrap();
+      dispatch(setRegistrationEmail(preparedData.email));
+      onRegistration?.();
     } catch (e) {
+      appToast({ status: 'error', description: 'Something went wrong. Please, try again later' });
       logger.error(e);
     }
   });

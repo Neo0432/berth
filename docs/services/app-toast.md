@@ -2,6 +2,7 @@
 
 Displays application notifications using `react-toastify` and the shared `ToasterApp` UI.
 The `ToastContainer` is already mounted in `AppProviders`; do not add another one to a page.
+Its DOM host moves into the active modal dialog so notifications remain visible and interactive.
 Call the service from client-side event handlers or hooks. Pass translated text from the caller.
 
 ## Basic usage

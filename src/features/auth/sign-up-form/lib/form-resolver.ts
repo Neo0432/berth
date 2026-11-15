@@ -13,7 +13,7 @@ export const FIELDS_RESTRICTIONS = {
     max: 255,
   },
   password: {
-    min: 1,
+    min: 7,
     max: 64,
   },
 };
@@ -26,7 +26,9 @@ const schema = z.object({
     .min(FIELDS_RESTRICTIONS.username.min)
     .max(FIELDS_RESTRICTIONS.username.max),
 
-  terms: z.boolean(),
+  terms: z.boolean().refine((value) => value, {
+    message: 'Accept Terms of Service and Privacy Policy',
+  }),
   password: z.string().trim().min(FIELDS_RESTRICTIONS.password.min).max(FIELDS_RESTRICTIONS.password.max),
 });
 

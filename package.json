@@ -17,7 +17,7 @@
     "svg:transform-complex": "svgr ./src/shared/assets/icons/svg/complex --out-dir ./src/shared/assets/icons/components/complex --config-file ./svgr/complex.config.js --prettier-config ./.prettierrc.json && eslint ./src/shared/assets/icons/components/complex --fix --no-error-on-unmatched-pattern",
     "svg:transform": "yarn svg:transform-common && yarn svg:transform-complex",
     "openapi:download": "node ./scripts/openapi-download.mjs",
-    "openapi:generate": "openapi-generator-cli generate -i ./src/shared/api/berth-api/types/openapi.json -g typescript-fetch -o ./src/shared/api/berth-api/types/generated --additional-properties=withoutRuntimeChecks=true,modelPropertyNaming=original",
+    "openapi:generate": "openapi-generator-cli generate -i ./src/shared/api/berth-api/types/openapi.json -g typescript-fetch -o ./src/shared/api/berth-api/types/generated --additional-properties=withoutRuntimeChecks=true,modelPropertyNaming=original && node ./scripts/openapi-patch-runtime.mjs",
     "openapi": "yarn openapi:download && yarn openapi:generate",
     "prettier": " prettier \"./**/*.{ts,tsx}\"",
     "prettier:write": " prettier --write \"./**/*.{ts,tsx}\"",
@@ -41,6 +41,7 @@
     "react-redux": "^9.3.0",
     "react-select": "^5.10.2",
     "react-toastify": "^11.2.0",
+    "reselect": "^5.3.0",
     "zod": "^4.6.5"
   },
   "devDependencies": {

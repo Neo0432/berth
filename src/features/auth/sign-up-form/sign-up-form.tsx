@@ -4,17 +4,17 @@ import { CheckboxField } from '@shared/ui/checkbox';
 import { InputPasswordField } from '@shared/ui/inputs/input-password-field';
 import { InputTextField } from '@shared/ui/inputs/input-text-field';
 
-import { useSignUpForm } from './model/use-sign-up-form';
+import { type SignUpFormHookProps, useSignUpForm } from './model/use-sign-up-form';
 import { getClasses } from './styles/get-classes';
 
-interface SignUpFormProps {
+interface SignUpFormProps extends SignUpFormHookProps {
   onSignIn: () => void;
 }
 
-export const SignUpForm = ({ onSignIn }: SignUpFormProps) => {
+export const SignUpForm = ({ onSignIn, onRegistration }: SignUpFormProps) => {
   const { cnRoot, cnCreateAccount } = getClasses();
 
-  const { control, formId, usernameValue, isSubmitAvailable, isLoading, onSubmit } = useSignUpForm();
+  const { control, formId, usernameValue, isSubmitAvailable, isLoading, onSubmit } = useSignUpForm({ onRegistration });
 
   return (
     <form className={cnRoot} id={formId} onSubmit={onSubmit}>

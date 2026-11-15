@@ -1,9 +1,11 @@
 import { combineSlices, configureStore } from '@reduxjs/toolkit';
 
+import { authSlice } from '@entities/auth';
+
 import { berthApiCore } from '@shared/api/berth-api';
 import { modalPanelSlice } from '@shared/lib/modal-panel';
 
-const rootReducer = combineSlices(berthApiCore, modalPanelSlice);
+const rootReducer = combineSlices(berthApiCore, modalPanelSlice, authSlice);
 
 /**
  * A factory, not a singleton: on the server module scope is shared by every

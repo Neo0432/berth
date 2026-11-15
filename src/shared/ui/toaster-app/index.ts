@@ -1,1 +1,2 @@
-export { ToasterApp, type ToasterAppActionSlotProps, type ToasterAppProps, type ToasterStatus } from './toaster-app';
+export type { ToasterStatus } from './model/types';
+export { ToasterApp, type ToasterAppActionSlotProps, type ToasterAppProps } from './toaster-app';

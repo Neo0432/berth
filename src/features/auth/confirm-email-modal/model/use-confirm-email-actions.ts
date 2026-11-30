@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslations } from 'next-intl';
 
 import { selectResendAvailableAt, setResendAvailableAt } from '@entities/auth';
 
@@ -10,6 +11,7 @@ import { appToast } from '@shared/lib/toaster';
 const RESEND_COOLDOWN_MS = 60_000;
 
 export const useConfirmEmailActions = (email: string | null, isOpen: boolean) => {
+  const t = useTranslations('common.notifications');
   const dispatch = useAppDispatch();
   const resendAvailableAt = useAppSelector(selectResendAvailableAt);
   const [countdown, setCountdown] = useState<{ deadline: number; seconds: number }>();
@@ -44,7 +46,7 @@ export const useConfirmEmailActions = (email: string | null, isOpen: boolean) =>
       dispatch(setResendAvailableAt({ email, availableAt: Date.now() + RESEND_COOLDOWN_MS }));
       appToast({
         status: 'success',
-        description: 'Email sended. Please, check your email.',
+        description: t('emailSent'),
       });
     } catch (e) {
       logger.error(e);

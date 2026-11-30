@@ -20,6 +20,35 @@
     "close": "Dismiss notification",
     "notifications": "Notifications"
   },
+  "notifications": {
+    "signedIn": "You have been successfully logged in",
+    "requestFailed": "Something went wrong. Please, try again later",
+    "emailSent": "Email sent. Please check your inbox."
+  },
+  "auth": {
+    "signIn": {
+      "identifierLabel": "Email or username",
+      "identifierPlaceholder": "name@example.com or username",
+      "passwordLabel": "Password",
+      "forgotPassword": "Forgot password?",
+      "submit": "Log In",
+      "newToBerth": "New to Berth?",
+      "createAccount": "Create an Account"
+    },
+    "modals": {
+      "signIn": {
+        "title": "Log In to Berth"
+      },
+      "signUp": {
+        "title": "Create Your Account",
+        "description": "Post projects, join teams, keep a record of what you ship."
+      },
+      "forgotPassword": {
+        "title": "Reset Your Password",
+        "description": "Enter the email you signed up with. The link works for 1 hour."
+      }
+    }
+  },
   "localeSwitcher": {
     "label": "Language"
   },

@@ -1,11 +1,9 @@
 import { createSelector } from 'reselect';
 
-export const selectRegistrationEmail = createSelector(
-  [(state: RootState) => state.auth],
-  (authStore) => authStore.registrationEmail,
-);
+export const selectAuthStore = createSelector([(state: RootState) => state.auth], (authStore) => ({ ...authStore }));
 
-export const selectResendAvailableAt = createSelector(
-  [(state: RootState) => state.auth],
-  (authStore) => authStore.resendAvailableAt,
-);
+export const selectIsAuthorized = createSelector([selectAuthStore], (authStore) => authStore.isAuthorized);
+
+export const selectRegistrationEmail = createSelector([selectAuthStore], (authStore) => authStore.registrationEmail);
+
+export const selectResendAvailableAt = createSelector([selectAuthStore], (authStore) => authStore.resendAvailableAt);

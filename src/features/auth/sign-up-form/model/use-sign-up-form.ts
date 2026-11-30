@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import { useTranslations } from 'next-intl';
 import { useForm, useWatch } from 'react-hook-form';
 
 import { setRegistrationEmail } from '@entities/auth';
@@ -16,6 +17,7 @@ export interface SignUpFormHookProps {
 }
 
 export const useSignUpForm = ({ onRegistration }: SignUpFormHookProps) => {
+  const t = useTranslations('common.notifications');
   const dispatch = useAppDispatch();
   const formId = useId();
   const formMethods = useForm<SignUpFormFieldsType>({
@@ -47,7 +49,7 @@ export const useSignUpForm = ({ onRegistration }: SignUpFormHookProps) => {
       dispatch(setRegistrationEmail(preparedData.email));
       onRegistration?.();
     } catch (e) {
-      appToast({ status: 'error', description: 'Something went wrong. Please, try again later' });
+      appToast({ status: 'error', description: t('requestFailed') });
       logger.error(e);
     }
   });

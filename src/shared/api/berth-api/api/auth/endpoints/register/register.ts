@@ -9,5 +9,9 @@ import type { RegisterRequestDto } from './lib/types';
  */
 export const register = (builder: BerthApiBuilder) =>
   builder.mutation<void, RegisterRequestDto>({
-    query: (body) => ({ url: berthApiEndpoints.register, method: 'POST', body }),
+    query: (body) => ({
+      url: berthApiEndpoints.register,
+      method: 'POST',
+      body,
+    }),
   });

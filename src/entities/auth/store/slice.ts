@@ -1,16 +1,18 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
-interface AuthState {
-  registrationEmail: string | null;
-  resendAvailableAt: number | undefined;
-}
+import type { AuthState } from './types';
 
-const initialState: AuthState = { registrationEmail: null, resendAvailableAt: undefined };
+const initialState: AuthState = { registrationEmail: null, resendAvailableAt: undefined, isAuthorized: false };
 
 export const authSlice = createSlice({
   name: 'auth',
   initialState,
   reducers: {
+    setIsAuthorized: (state, action: PayloadAction<boolean>) => {
+      if (state.isAuthorized !== action.payload) {
+        state.isAuthorized = action.payload;
+      }
+    },
     setRegistrationEmail: (state, action: PayloadAction<string>) => {
       if (state.registrationEmail !== action.payload) {
         state.resendAvailableAt = undefined;
@@ -25,4 +27,4 @@ export const authSlice = createSlice({
   },
 });
 
-export const { setRegistrationEmail, setResendAvailableAt } = authSlice.actions;
+export const { setIsAuthorized, setRegistrationEmail, setResendAvailableAt } = authSlice.actions;

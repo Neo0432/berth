@@ -1,1 +1,1 @@
-export { FieldControl, type FieldControlProps, getFieldErrorId } from './field-control';
+export { FieldControl, type FieldControlProps, getFieldErrorId, getFieldNotifyId } from './field-control';

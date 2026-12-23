@@ -81,6 +81,12 @@ $montserrat: var(--font-family-base, 'Montserrat', sans-serif);
   font-family: $montserrat;
 }
 
+@mixin heading-28-36-semibold-normal {
+  @include font($size: 28px, $style: normal, $weight: 600, $line-height: 36px);
+
+  font-family: $montserrat;
+}
+
 @mixin heading-28-36-medium-normal {
   @include font($size: 28px, $style: normal, $weight: 500, $line-height: 36px);
 

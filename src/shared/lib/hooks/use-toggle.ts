@@ -1,18 +1,26 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
+
+type State = boolean;
+type ToggleFn = () => void;
+type MakeTrueFn = () => void;
+type MakeFalseFn = () => void;
+type SetStateFn = (state: boolean) => void;
 
 /**
- * A boolean flag with ready-made actions.
- *
- * Note that there is NO `useEffect` syncing initialValue back into state. That
- * kind of sync is the classic way to wipe out the user's choice on any parent
- * re-render. initialValue is read exactly once.
+ * @returns Returns: [state, toggle, makeTrue, makeFalse, setState]
  */
-export const useToggle = (initialValue = false) => {
-  const [isOn, setIsOn] = useState(initialValue);
 
-  const toggle = useCallback(() => setIsOn((previous) => !previous), []);
-  const on = useCallback(() => setIsOn(true), []);
-  const off = useCallback(() => setIsOn(false), []);
+export const useToggle = (
+  initialState: State | (() => State) = false,
+): [State, ToggleFn, MakeTrueFn, MakeFalseFn, SetStateFn] => {
+  const [state, setState] = useState<State>(initialState);
 
-  return useMemo(() => ({ isOn, toggle, on, off, set: setIsOn }), [isOn, toggle, on, off]);
+  useEffect(() => setState(initialState), [initialState]);
+
+  const toggle: ToggleFn = () => setState((state) => !state);
+  const makeTrue: ToggleFn = () => setState(true);
+  const makeFalse: MakeTrueFn = () => setState(false);
+  const setExternalValue: SetStateFn = (value: boolean) => setState(value);
+
+  return [state, toggle, makeTrue, makeFalse, setExternalValue];
 };

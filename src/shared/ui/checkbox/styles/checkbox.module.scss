@@ -1,0 +1,98 @@
+.checkbox {
+  --_box-size: 20px;
+
+  cursor: pointer;
+
+  position: relative;
+
+  display: inline-flex;
+  gap: 8px;
+  align-items: flex-start;
+
+  color: var(--color-grayscale-100);
+}
+
+/* ─────────── Parts ─────────── */
+
+// Hidden but still focusable: the native input keeps keyboard, form and screen reader behaviour.
+.checkbox__input {
+  @include visually-hidden;
+
+  @include focus-visible {
+    + .checkbox__box {
+      box-shadow: 0 0 0 2px var(--color-primary-70);
+    }
+  }
+}
+
+.checkbox__box {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+
+  width: var(--_box-size);
+  height: var(--_box-size);
+  border: 1.5px solid var(--color-grayscale-50);
+  border-radius: 6px;
+
+  color: var(--color-grayscale-0);
+
+  background-color: var(--color-grayscale-0);
+
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.checkbox__icon {
+  width: 16px;
+  height: 16px;
+  opacity: 0;
+
+  // The icons are 1.5 units thick at 24px; the box draws them at 16px with a 2px line.
+  path {
+    stroke-width: 3;
+  }
+}
+
+.checkbox__input:checked + .checkbox__box .checkbox__icon,
+.checkbox--indeterminate .checkbox__icon {
+  opacity: 1;
+}
+
+.checkbox__label {
+  @include body-14-20-regular-normal;
+
+  overflow-wrap: anywhere;
+}
+
+/* ─────────── States ─────────── */
+
+// Every state below weighs the same (0,2,0, hence :where), so source order picks
+// the winner: hover < checked < invalid < disabled.
+
+.checkbox:where(:hover) .checkbox__box {
+  border-color: var(--color-grayscale-100);
+}
+
+.checkbox__input:where(:checked) + .checkbox__box,
+.checkbox--indeterminate .checkbox__box {
+  border-color: var(--color-grayscale-100);
+  background-color: var(--color-grayscale-100);
+}
+
+.checkbox--invalid .checkbox__box {
+  border-color: var(--color-system-error-50);
+}
+
+.checkbox--disabled {
+  cursor: not-allowed;
+  color: var(--color-grayscale-30);
+
+  .checkbox__box {
+    border-color: var(--color-grayscale-30);
+    color: var(--color-grayscale-30);
+    background-color: var(--color-grayscale-20);
+  }
+}

@@ -7,6 +7,14 @@ html {
   scrollbar-gutter: stable;
 }
 
+// While a modal is open the scroll is locked and the scrollbar disappears, but the
+// stable gutter keeps its strip. ::backdrop only covers the viewport, which ends
+// before that strip. The strip takes the root's background colour (not its image),
+// so it gets the opaque colour the backdrop has over the page.
+html:has(dialog:modal) {
+  background-color: var(--overlay-main-on-page);
+}
+
 body {
   isolation: isolate;
 

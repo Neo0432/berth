@@ -1,0 +1,23 @@
+// The browser gives a modal <dialog> `width: fit-content`, so a percentage width inside
+// it resolves against the content. On mobile the dialog is a full-width bottom sheet;
+// from mobile-l up it goes back to the browser's centred, content-sized box.
+.modal-backdrop {
+  width: 100%;
+  max-width: none;
+  margin-bottom: 0;
+  padding: 0;
+  border: none;
+
+  background-color: transparent;
+  outline: none;
+
+  @include media-query-min('mobile-l') {
+    width: revert;
+    max-width: revert;
+    margin-bottom: revert;
+  }
+
+  &::backdrop {
+    background-color: var(--overlay-main);
+  }
+}

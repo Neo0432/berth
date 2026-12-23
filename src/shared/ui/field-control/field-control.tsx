@@ -6,6 +6,8 @@ import { getClasses } from './styles/get-classes';
 
 export const getFieldErrorId = (fieldId: string) => `${fieldId}-error`;
 
+export const getFieldNotifyId = (fieldId: string) => `${fieldId}-notify`;
+
 export interface FieldControlProps {
   className?: string;
   htmlFor?: string;
@@ -54,7 +56,7 @@ export const FieldControl: FC<FieldControlProps> = ({
       {children}
 
       <div className={cnNotify}>
-        <div className={cnNotifyBefore} aria-live="polite">
+        <div className={cnNotifyBefore} id={htmlFor ? getFieldNotifyId(htmlFor) : undefined} aria-live="polite">
           {isErrorShown ? (
             <p className={cnError} id={htmlFor ? getFieldErrorId(htmlFor) : undefined}>
               <SvgAlertCircle className={cnErrorIcon} aria-hidden />

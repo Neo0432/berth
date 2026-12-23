@@ -6,11 +6,47 @@
   "actions": {
     "apply": "Откликнуться",
     "cancel": "Отмена",
+    "confirm": "Подтвердить",
+    "clear": "Очистить",
+    "showPassword": "Показать пароль",
     "save": "Сохранить",
     "retry": "Попробовать снова",
     "goHome": "На главную",
     "auth": {
       "login": "Войти"
+    }
+  },
+  "toaster": {
+    "close": "Закрыть уведомление",
+    "notifications": "Уведомления"
+  },
+  "notifications": {
+    "signedIn": "Ты успешно вошёл в аккаунт",
+    "requestFailed": "Что-то пошло не так. Попробуй ещё раз позже",
+    "emailSent": "Письмо отправлено. Проверь почту."
+  },
+  "auth": {
+    "signIn": {
+      "identifierLabel": "Email или имя пользователя",
+      "identifierPlaceholder": "name@example.com или имя пользователя",
+      "passwordLabel": "Пароль",
+      "forgotPassword": "Забыл пароль?",
+      "submit": "Войти",
+      "newToBerth": "Впервые в Berth?",
+      "createAccount": "Создать аккаунт"
+    },
+    "modals": {
+      "signIn": {
+        "title": "Войти в Berth"
+      },
+      "signUp": {
+        "title": "Создай аккаунт",
+        "description": "Публикуй проекты, присоединяйся к командам и сохраняй результаты своей работы."
+      },
+      "forgotPassword": {
+        "title": "Восстанови пароль",
+        "description": "Введи email, который использовал при регистрации. Ссылка действует 1 час."
+      }
     }
   },
   "localeSwitcher": {

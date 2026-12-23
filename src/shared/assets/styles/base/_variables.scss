@@ -16,15 +16,16 @@
   --color-primary-20: #ffb988;
   --color-primary-10: #f1e3d9;
 
-  // TODO: placeholders — no system colors in the palette yet
   --color-system-error-100: #a32626;
   --color-system-error-50: #d93a3a;
-  --color-system-error-10: #fde0e0;
+  --color-system-error-10: #fbe3e1;
 
-  --color-system-success: #179b52;
+  --color-system-success-100: #0f6b39;
+  --color-system-success-10: #dff3e6;
   --color-system-success-bg: #d8f5e3;
 
-  --color-system-warning: #d4890b;
+  --color-system-warning-100: #8a5a00;
+  --color-system-warning-10: #fcefd4;
   --color-system-warning-bg: #fdefd3;
 
   // shadows
@@ -34,7 +35,13 @@
   --shadow-md: 0 4px 16px rgb(43 43 43 / 8%);
   --shadow-lg: 0 12px 32px rgb(43 43 43 / 12%);
 
+  --shadow-modal: 0 16px 48px 0 rgb(43 43 43 / 18%);
+
   --overlay-main: rgb(43 43 43 / 55%);
+
+  // The same overlay already laid over the page background, as an opaque colour.
+  // Keep it in sync with --overlay-main (grayscale-100 at 55%).
+  --overlay-main-on-page: color-mix(in srgb, var(--color-grayscale-100) 55%, var(--color-grayscale-10));
 
   // z-indexes
   --index-hidden: -1;

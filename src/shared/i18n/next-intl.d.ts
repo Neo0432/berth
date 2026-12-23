@@ -1,6 +1,6 @@
 import type common from './locales/en/common.json';
-import type validation from './locales/en/validation.json';
 import type homeLanding from './locales/en/home-landing.json';
+import type validation from './locales/en/validation.json';
 import type { routing } from './routing';
 
 /**

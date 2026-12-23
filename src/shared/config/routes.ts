@@ -10,8 +10,6 @@ export const ROUTES = {
   showcases: '/showcases',
   showcase: '/showcases/:showcaseId',
   profile: '/u/:username',
-  signIn: '/sign-in',
-  signUp: '/sign-up',
   terms: '/terms',
   privacy: '/privacy',
   guidelines: '/guidelines',

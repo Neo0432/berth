@@ -33,3 +33,7 @@ storybook-static
 *.njsproj
 *.sln
 *.sw?
+
+# OpenAPI: `yarn openapi` recreates both from the running backend
+src/shared/api/berth-api/types/generated
+src/shared/api/berth-api/types/openapi.json

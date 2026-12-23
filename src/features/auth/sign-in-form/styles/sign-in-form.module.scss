@@ -1,0 +1,23 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form__forgot-pass {
+  display: flex;
+  justify-content: end;
+  width: 100%;
+}
+
+.form__create-account {
+  @include body-14-20-regular-normal;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+
+  color: var(--color-grayscale-50);
+}

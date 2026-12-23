@@ -3,7 +3,7 @@
 import { useTranslations } from 'next-intl';
 
 import { BREAKPOINTS } from '@shared/assets/styles/mixins/breakpoints';
-import { useMediaQueryLineBreak } from '@shared/helpers/use-media-query-line-break';
+import { useMediaQueryLineBreak } from '@shared/lib/hooks/use-media-query-line-break';
 import { SectionHeading } from '@shared/ui/section-heading';
 
 import { getClasses } from './styles/get-classes';
